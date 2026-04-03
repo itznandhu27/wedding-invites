@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+  SOUTH INDIAN WEDDING INVITATION TEMPLATE
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  HOW TO EDIT: Search for "EDIT:" to find every changeable field
+  ============================================================ -->
+
+<!-- EDIT: Browser tab title -->
+<title>Sathish Kumar & Manohari — Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream:       #fdf6e9;
+    --ivory:       #f5ead4;
+    --gold:        #c8972b;
+    --gold-light:  #e8b84b;
+    --gold-pale:   #f0d490;
+    --maroon:      #7a1a2e;
+    --maroon-deep: #5a0f20;
+    --text-dark:   #2a1a10;
+    --text-mid:    #5c3d28;
+    --text-light:  #9b7a56;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'EB Garamond', Georgia, serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* Paper texture */
+  body::after {
+    content:''; position:fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:999;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity:0; transform:translateY(30px); transition: opacity .95s cubic-bezier(.22,1,.36,1), transform .95s cubic-bezier(.22,1,.36,1); }
+  .reveal.on { opacity:1; transform:translateY(0); }
+  .d1{transition-delay:.2s} .d2{transition-delay:.4s} .d3{transition-delay:.6s}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(48px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes float    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+  @keyframes shimmer  { 0%,100%{opacity:.7} 50%{opacity:1} }
+  @keyframes countPop { 0%{transform:scale(.92)} 50%{transform:scale(1.05)} 100%{transform:scale(1)} }
+  @keyframes spin     { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  @keyframes petalDrift { 0%{transform:translateY(-10px) rotate(0deg);opacity:0} 10%{opacity:.7} 90%{opacity:.4} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+
+  /* ── MUSIC BUTTON ── */
+  .music-btn {
+    position:fixed; bottom:28px; right:28px; z-index:200;
+    width:48px; height:48px; border-radius:50%;
+    background:var(--maroon); border:2px solid rgba(232,184,75,.4);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 4px 20px rgba(90,15,32,.35);
+    transition:transform .3s, box-shadow .3s;
+  }
+  .music-btn:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(90,15,32,.45); }
+  .music-btn svg { color:var(--gold-pale); }
+  .music-btn.playing .note { animation:spin 2s linear infinite; }
+
+  /* ── FALLING PETALS ── */
+  .petal-canvas { position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+  .petal {
+    position:absolute; top:-20px; font-size:1rem; opacity:0;
+    animation: petalDrift linear infinite;
+  }
+
+  /* ══════════════════════════════
+     HERO SECTION
+  ══════════════════════════════ */
+  .hero {
+    position:relative; min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:80px 24px; background:var(--ivory); overflow:hidden; text-align:center;
+  }
+
+  /* Subtle geometric background pattern */
+  .hero-bg {
+    position:absolute; inset:0; pointer-events:none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23c8972b' stroke-width='0.35' opacity='0.13'%3E%3Crect x='15' y='15' width='70' height='70' rx='2'/%3E%3Crect x='25' y='25' width='50' height='50' rx='1'/%3E%3Cline x1='50' y1='5' x2='50' y2='95'/%3E%3Cline x1='5' y1='50' x2='95' y2='50'/%3E%3Ccircle cx='50' cy='50' r='30'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:100px;
+  }
+
+  /* Corner ornaments */
+  .corner { position:absolute; width:120px; height:120px; pointer-events:none; }
+  .corner.tl{top:0;left:0} .corner.tr{top:0;right:0;transform:scaleX(-1)}
+  .corner.bl{bottom:0;left:0;transform:scaleY(-1)} .corner.br{bottom:0;right:0;transform:scale(-1)}
+
+  .hero-inner {
+    position:relative; z-index:2; max-width:680px;
+    animation: fadeUp 1.8s cubic-bezier(.22,1,.36,1) both;
+  }
+
+  /* Decorative top border */
+  .deco-border {
+    display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:32px;
+  }
+  .deco-border .seg { height:1.5px; flex:1; max-width:140px; background:linear-gradient(90deg,transparent,var(--gold)); }
+  .deco-border .seg.r { background:linear-gradient(90deg,var(--gold),transparent); }
+  .deco-border .diamond {
+    width:10px; height:10px; background:var(--gold); transform:rotate(45deg);
+    box-shadow:0 0 8px rgba(200,151,43,.4);
+  }
+
+  .invite-text {
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:1rem; color:var(--text-light); letter-spacing:.06em; margin-bottom:20px;
+  }
+
+  /* Kolam divider */
+  .kolam {
+    width:100%; height:24px; margin:18px 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24' viewBox='0 0 60 24'%3E%3Cg fill='none' stroke='%23c8972b' stroke-width='0.7' opacity='0.4'%3E%3Ccircle cx='15' cy='12' r='4'/%3E%3Ccircle cx='15' cy='12' r='7'/%3E%3Ccircle cx='45' cy='12' r='4'/%3E%3Ccircle cx='45' cy='12' r='7'/%3E%3Cline x1='0' y1='12' x2='8' y2='12'/%3E%3Cline x1='22' y1='12' x2='38' y2='12'/%3E%3Cline x1='52' y1='12' x2='60' y2='12'/%3E%3Cline x1='15' y1='0' x2='15' y2='5'/%3E%3Cline x1='15' y1='19' x2='15' y2='24'/%3E%3Cline x1='45' y1='0' x2='45' y2='5'/%3E%3Cline x1='45' y1='19' x2='45' y2='24'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat-x; background-position:center;
+  }
+
+  /* COUPLE NAMES */
+  .groom-name {
+    font-family:'Cormorant Garamond',serif; font-weight:600;
+    font-size:clamp(3.2rem,10vw,6rem); line-height:1; color:var(--maroon);
+    display:block; letter-spacing:.02em;
+  }
+  .amp {
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:clamp(1.8rem,5vw,3.2rem); color:var(--gold);
+    display:block; margin:2px 0; line-height:1.3;
+  }
+  .bride-name {
+    font-family:'Cormorant Garamond',serif; font-weight:600;
+    font-size:clamp(3.2rem,10vw,6rem); line-height:1; color:var(--maroon-deep);
+    display:block; letter-spacing:.02em;
+  }
+
+  /* Diyas row */
+  .diyas { display:flex; justify-content:center; gap:20px; margin:28px 0 10px; }
+
+  /* Date + city */
+  .wedding-date {
+    font-family:'Cormorant Garamond',serif; font-size:1.1rem;
+    letter-spacing:.2em; color:var(--text-mid); text-transform:uppercase; margin-top:26px;
+  }
+  .wedding-city {
+    font-style:italic; font-size:.92rem; color:var(--text-light);
+    letter-spacing:.06em; margin-top:5px;
+  }
+
+  /* Quote */
+  .hero-quote {
+    margin-top:26px; font-style:italic; font-size:.95rem;
+    color:var(--text-light); line-height:1.9; letter-spacing:.02em;
+  }
+
+  /* ══════════════════════════════
+     COUNTDOWN SECTION
+  ══════════════════════════════ */
+  .countdown-section {
+    background:var(--maroon-deep); padding:60px 24px; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .countdown-section::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23e8b84b' stroke-width='0.4' opacity='0.08'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Cpath d='M10,40 L70,40 M40,10 L40,70'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:80px;
+  }
+  .countdown-label {
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:.82rem; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--gold-pale); opacity:.7; margin-bottom:10px;
+  }
+  .countdown-title {
+    font-family:'Cormorant Garamond',serif; font-size:clamp(1.4rem,4vw,2rem);
+    color:var(--cream); margin-bottom:36px; font-weight:400;
+  }
+  .countdown-grid {
+    display:flex; justify-content:center; gap:20px; flex-wrap:wrap;
+    position:relative; z-index:2;
+  }
+  .count-box {
+    min-width:90px; padding:20px 16px;
+    border:1px solid rgba(232,184,75,.25);
+    background:rgba(255,255,255,.05);
+  }
+  .count-num {
+    font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:600;
+    color:var(--gold-pale); line-height:1; display:block;
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+  .count-word {
+    font-size:.72rem; letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(253,246,233,.45); margin-top:6px; display:block;
+  }
+  .wedding-done {
+    font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-style:italic;
+    color:var(--gold-pale); display:none;
+  }
+
+  /* ══════════════════════════════
+     EVENT SECTION
+  ══════════════════════════════ */
+  .event-section {
+    background:var(--cream); padding:86px 24px; text-align:center;
+  }
+  .gold-line {
+    width:100%; height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold-light),var(--gold),var(--gold-light),transparent);
+  }
+  .sec-label {
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:.82rem; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:12px;
+  }
+  .sec-title {
+    font-family:'Cormorant Garamond',serif; font-size:clamp(1.9rem,5vw,2.8rem);
+    font-weight:500; color:var(--maroon); line-height:1.2;
+  }
+
+  /* Single event card — centered, elegant */
+  .event-card-wrap { max-width:540px; margin:52px auto 0; }
+  .event-card {
+    border:1px solid rgba(200,151,43,.3);
+    padding:52px 40px; position:relative;
+    background:linear-gradient(135deg, rgba(249,240,217,.7), rgba(253,246,233,.4));
+  }
+  .event-card::before,.event-card::after {
+    content:''; position:absolute; width:24px; height:24px;
+    border-color:var(--gold-light); border-style:solid; opacity:.6;
+  }
+  .event-card::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+  .event-card::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+
+  /* Inner corner accents */
+  .event-card .ic { position:absolute; width:16px; height:16px; border-color:var(--gold-pale); border-style:solid; opacity:.4; }
+  .event-card .ic.tr{top:-1px;right:-1px;border-width:2px 2px 0 0}
+  .event-card .ic.bl{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+
+  .event-icon-wrap {
+    width:64px; height:64px; margin:0 auto 22px;
+    border:1px solid rgba(200,151,43,.3); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(200,151,43,.06);
+  }
+  .event-name {
+    font-family:'Cormorant Garamond',serif; font-size:2.1rem; font-weight:500;
+    color:var(--maroon); margin-bottom:18px;
+  }
+  .event-detail-row {
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    margin-bottom:10px;
+  }
+  .event-detail-row .icon { color:var(--gold); font-size:1rem; }
+  .event-detail-row .text {
+    font-family:'Cormorant Garamond',serif; font-size:1.05rem; color:var(--text-mid);
+    letter-spacing:.04em;
+  }
+  .event-detail-row .text strong { color:var(--maroon); font-weight:600; }
+
+  .event-divider {
+    width:40%; height:1px; margin:20px auto;
+    background:linear-gradient(90deg,transparent,var(--gold-pale),transparent);
+  }
+
+  /* Location button */
+  .location-btn {
+    display:inline-flex; align-items:center; gap:8px; margin-top:22px;
+    font-family:'Cormorant Garamond',serif; font-size:1rem; letter-spacing:.1em;
+    color:var(--cream); background:var(--maroon);
+    padding:13px 28px; text-decoration:none;
+    border:1px solid rgba(200,151,43,.3);
+    transition:background .3s, transform .2s;
+  }
+  .location-btn:hover { background:var(--maroon-deep); transform:translateY(-2px); }
+
+  /* ══════════════════════════════
+     FOOTER
+  ══════════════════════════════ */
+  .footer {
+    background:var(--maroon-deep); padding:64px 24px 44px; text-align:center;
+  }
+  .footer-names {
+    font-family:'Cormorant Garamond',serif; font-size:clamp(1.8rem,5vw,2.8rem);
+    font-style:italic; color:var(--gold-pale); margin:18px 0; letter-spacing:.04em;
+  }
+  .footer-date {
+    font-style:italic; font-size:.9rem;
+    color:rgba(253,246,233,.45); letter-spacing:.1em;
+  }
+  .footer-wish {
+    font-size:.78rem; letter-spacing:.2em; text-transform:uppercase;
+    color:rgba(253,246,233,.28); margin-top:30px; padding-top:22px;
+    border-top:1px solid rgba(232,184,75,.1);
+  }
+
+  @media(max-width:480px){
+    .event-card{padding:36px 22px}
+    .count-box{min-width:70px}
+    .count-num{font-size:2.3rem}
+    .corner{width:80px;height:80px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── FALLING PETALS ── -->
+<div class="petal-canvas" id="petals"></div>
+
+<!-- ── MUSIC BUTTON ── -->
+<button class="music-btn" id="musicBtn" title="Toggle music" aria-label="Toggle background music">
+  <svg class="note" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l12-2v13"/>
+    <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+  </svg>
+</button>
+
+<!-- Hidden audio element -->
+<!--
+  EDIT: To add real background music:
+  1. Upload your .mp3 file to a hosting service (e.g. Google Drive, Cloudinary)
+  2. Replace the src below with your file's direct link
+  Or remove this element if you don't want music
+-->
+<audio id="bgMusic" loop>
+  <source src="https://files.catbox.moe/nrn07i.mp4">
+</audio>
+
+
+<!-- ══════════════════════════════════════════
+     HERO SECTION
+     EDIT: Groom name, Bride name, Date, City, Quote
+══════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Corner ornaments -->
+  <svg class="corner tl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2,2 L118,2 L118,16 Q70,16 16,70 L2,70 Z" stroke="#c8972b" stroke-width="1" fill="none" opacity=".5"/>
+    <path d="M2,2 L80,2 Q48,38 2,52 Z" stroke="#c8972b" stroke-width=".6" fill="none" opacity=".28"/>
+    <circle cx="14" cy="14" r="5" stroke="#c8972b" stroke-width="1.1" fill="none" opacity=".7"/>
+    <circle cx="14" cy="14" r="2" fill="#c8972b" opacity=".5"/>
+    <path d="M3,3 Q11,1 14,8 Q18,1 26,3 Q20,11 14,15 Q8,11 3,3Z" stroke="#c8972b" stroke-width=".9" fill="none" opacity=".55"/>
+    <line x1="24" y1="2" x2="24" y2="10" stroke="#c8972b" stroke-width=".7" opacity=".4"/>
+    <line x1="2" y1="24" x2="10" y2="24" stroke="#c8972b" stroke-width=".7" opacity=".4"/>
+  </svg>
+  <svg class="corner tr" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2,2 L118,2 L118,16 Q70,16 16,70 L2,70 Z" stroke="#c8972b" stroke-width="1" fill="none" opacity=".5"/>
+    <path d="M2,2 L80,2 Q48,38 2,52 Z" stroke="#c8972b" stroke-width=".6" fill="none" opacity=".28"/>
+    <circle cx="14" cy="14" r="5" stroke="#c8972b" stroke-width="1.1" fill="none" opacity=".7"/>
+    <circle cx="14" cy="14" r="2" fill="#c8972b" opacity=".5"/>
+    <path d="M3,3 Q11,1 14,8 Q18,1 26,3 Q20,11 14,15 Q8,11 3,3Z" stroke="#c8972b" stroke-width=".9" fill="none" opacity=".55"/>
+  </svg>
+  <svg class="corner bl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2,2 L118,2 L118,16 Q70,16 16,70 L2,70 Z" stroke="#c8972b" stroke-width="1" fill="none" opacity=".5"/>
+    <path d="M2,2 L80,2 Q48,38 2,52 Z" stroke="#c8972b" stroke-width=".6" fill="none" opacity=".28"/>
+    <circle cx="14" cy="14" r="5" stroke="#c8972b" stroke-width="1.1" fill="none" opacity=".7"/>
+    <circle cx="14" cy="14" r="2" fill="#c8972b" opacity=".5"/>
+    <path d="M3,3 Q11,1 14,8 Q18,1 26,3 Q20,11 14,15 Q8,11 3,3Z" stroke="#c8972b" stroke-width=".9" fill="none" opacity=".55"/>
+  </svg>
+  <svg class="corner br" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2,2 L118,2 L118,16 Q70,16 16,70 L2,70 Z" stroke="#c8972b" stroke-width="1" fill="none" opacity=".5"/>
+    <path d="M2,2 L80,2 Q48,38 2,52 Z" stroke="#c8972b" stroke-width=".6" fill="none" opacity=".28"/>
+    <circle cx="14" cy="14" r="5" stroke="#c8972b" stroke-width="1.1" fill="none" opacity=".7"/>
+    <circle cx="14" cy="14" r="2" fill="#c8972b" opacity=".5"/>
+    <path d="M3,3 Q11,1 14,8 Q18,1 26,3 Q20,11 14,15 Q8,11 3,3Z" stroke="#c8972b" stroke-width=".9" fill="none" opacity=".55"/>
+  </svg>
+
+  <div class="hero-inner">
+
+    <div class="deco-border">
+      <div class="seg"></div>
+      <div class="diamond"></div>
+      <div class="seg r"></div>
+    </div>
+
+    <!-- EDIT: Opening invite line -->
+    <p class="invite-text">With great joy and love, we invite you to celebrate</p>
+
+    <div class="kolam"></div>
+
+    <div style="padding:36px 10px 28px;">
+
+      <!-- EDIT: GROOM'S NAME -->
+      <span class="groom-name">Sathish Kumar</span>
+
+      <span class="amp">&amp;</span>
+
+      <!-- EDIT: BRIDE'S NAME -->
+      <span class="bride-name">Manohari</span>
+
+      <!-- Diya SVGs (decorative) -->
+      <div class="diyas">
+        <svg width="26" height="36" viewBox="0 0 26 36" fill="none" style="animation:float 5s ease-in-out infinite;animation-delay:0s">
+          <ellipse cx="13" cy="27" rx="10" ry="5.5" fill="#c8972b" opacity=".18"/>
+          <path d="M7,27 Q9,20 13,16 Q17,20 19,27 Q16,31 13,32 Q10,31 7,27Z" fill="#e8b84b" opacity=".6"/>
+          <path d="M13,16 Q14,9 13,4" stroke="#f0a000" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="13" cy="4" rx="2" ry="3.2" fill="#f8c040" opacity=".72"/>
+          <ellipse cx="13" cy="3.2" rx=".9" ry="1.6" fill="#fffacd" opacity=".9"/>
+        </svg>
+        <svg width="26" height="36" viewBox="0 0 26 36" fill="none" style="animation:float 5s ease-in-out infinite;animation-delay:.8s">
+          <ellipse cx="13" cy="27" rx="10" ry="5.5" fill="#c8972b" opacity=".18"/>
+          <path d="M7,27 Q9,20 13,16 Q17,20 19,27 Q16,31 13,32 Q10,31 7,27Z" fill="#e8b84b" opacity=".6"/>
+          <path d="M13,16 Q14,9 13,4" stroke="#f0a000" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="13" cy="4" rx="2" ry="3.2" fill="#f8c040" opacity=".72"/>
+          <ellipse cx="13" cy="3.2" rx=".9" ry="1.6" fill="#fffacd" opacity=".9"/>
+        </svg>
+        <svg width="26" height="36" viewBox="0 0 26 36" fill="none" style="animation:float 5s ease-in-out infinite;animation-delay:1.6s">
+          <ellipse cx="13" cy="27" rx="10" ry="5.5" fill="#c8972b" opacity=".18"/>
+          <path d="M7,27 Q9,20 13,16 Q17,20 19,27 Q16,31 13,32 Q10,31 7,27Z" fill="#e8b84b" opacity=".6"/>
+          <path d="M13,16 Q14,9 13,4" stroke="#f0a000" stroke-width="1.3" stroke-linecap="round"/>
+          <ellipse cx="13" cy="4" rx="2" ry="3.2" fill="#f8c040" opacity=".72"/>
+          <ellipse cx="13" cy="3.2" rx=".9" ry="1.6" fill="#fffacd" opacity=".9"/>
+        </svg>
+      </div>
+
+      <!-- EDIT: WEDDING DATE (written form) -->
+      <p class="wedding-date">The 11th of june, 2026</p>
+
+      <!-- EDIT: CITY / TOWN -->
+      <p class="wedding-city">Cheranmahdevi, Tirunelveli, Tamil Nadu</p>
+
+    </div>
+
+    <div class="kolam"></div>
+
+    <!-- EDIT: Short personal quote or message from the couple/family -->
+    <p class="hero-quote">
+      "With the warmth of our families and the love in our hearts,<br>
+      we joyfully welcome you to share this beautiful day with us."
+    </p>
+
+    <div class="deco-border" style="margin-top:30px;margin-bottom:0;">
+      <div class="seg"></div>
+      <div class="diamond"></div>
+      <div class="seg r"></div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     COUNTDOWN SECTION
+     EDIT: Wedding date in the JS below (line ~330)
+══════════════════════════════════════════ -->
+<section class="countdown-section">
+  <p class="countdown-label reveal">The Big Day Is</p>
+  <!-- EDIT: Countdown heading -->
+  <p class="countdown-title reveal d1">Counting Down to Our Wedding</p>
+  <div class="countdown-grid reveal d2">
+    <div class="count-box">
+      <span class="count-num" id="cd-days">00</span>
+      <span class="count-word">Days</span>
+    </div>
+    <div class="count-box">
+      <span class="count-num" id="cd-hours">00</span>
+      <span class="count-word">Hours</span>
+    </div>
+    <div class="count-box">
+      <span class="count-num" id="cd-mins">00</span>
+      <span class="count-word">Minutes</span>
+    </div>
+    <div class="count-box">
+      <span class="count-num" id="cd-secs">00</span>
+      <span class="count-word">Seconds</span>
+    </div>
+  </div>
+  <p class="wedding-done" id="wedding-done"> We are now married! Thank you for your love &amp; blessings.</p>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     EVENT / CEREMONY SECTION
+     EDIT: Event name, date, time, venue, Google Maps link
+══════════════════════════════════════════ -->
+<section class="event-section" id="event">
+  <div class="gold-line"></div>
+  <div style="padding:70px 24px;">
+    <p class="sec-label reveal">You Are Invited</p>
+    <!-- EDIT: Section heading -->
+    <h2 class="sec-title reveal d1">The Wedding Ceremony</h2>
+
+    <div class="event-card-wrap reveal d2">
+      <div class="event-card">
+        <div class="ic tr"></div>
+        <div class="ic bl"></div>
+
+        <div class="event-icon-wrap">
+          <!-- Flower SVG icon -->
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="4" fill="#c8972b" opacity=".5"/>
+            <path d="M16,8 Q19,4 16,2 Q13,4 16,8Z" fill="#c8972b" opacity=".4"/>
+            <path d="M22,11 Q26,8 26,5 Q23,6 22,11Z" fill="#c8972b" opacity=".4"/>
+            <path d="M24,17 Q28,17 29,14 Q26,13 24,17Z" fill="#c8972b" opacity=".4"/>
+            <path d="M22,23 Q25,26 28,25 Q27,22 22,23Z" fill="#c8972b" opacity=".4"/>
+            <path d="M16,25 Q16,29 19,30 Q20,27 16,25Z" fill="#c8972b" opacity=".4"/>
+            <path d="M10,23 Q8,27 10,29 Q13,27 10,23Z" fill="#c8972b" opacity=".4"/>
+            <path d="M8,17 Q4,18 4,21 Q7,21 8,17Z" fill="#c8972b" opacity=".4"/>
+            <path d="M10,11 Q6,9 4,11 Q6,14 10,11Z" fill="#c8972b" opacity=".4"/>
+            <path d="M16,9 Q13,5 10,6 Q12,9 16,9Z" fill="#e8b84b" opacity=".3"/>
+          </svg>
+        </div>
+
+        <!-- EDIT: EVENT NAME (e.g. "Wedding Ceremony", "Kalyanam", "Muhurtham") -->
+        <p class="event-name">Wedding Ceremony</p>
+
+        <div class="event-divider"></div>
+
+        <!-- EDIT: DAY and FULL DATE -->
+        <div class="event-detail-row">
+          <span class="icon">📅</span>
+          <span class="text"><strong>Thursday</strong>, 11th june 2026</span>
+        </div>
+
+        <!-- EDIT: MUHURTHAM TIME (auspicious time) -->
+        <div class="event-detail-row">
+          <span class="icon">⏰</span>
+          <span class="text">Muhurtham at <strong>12:00 PM</strong></span>
+        </div>
+
+        <!-- EDIT: VENUE NAME -->
+        <div class="event-detail-row">
+          <span class="icon">🏛️</span>
+          <span class="text"><strong>Tiruchendur Subramanian Swamy Mandapam , Cheranmahadevi </strong></span>
+        </div>
+
+        <!-- EDIT: VENUE ADDRESS (line 1) -->
+        <div class="event-detail-row">
+          <span class="icon" style="opacity:0">📍</span>
+          <span class="text" style="font-style:italic;font-size:.92rem;color:var(--text-light);">
+            <!-- EDIT: Full address -->
+            Cheranmahadevi, Tirunelveli , 627414, Tamil Nadu
+          </span>
+        </div>
+
+        <div class="event-divider"></div>
+
+        <!--
+          EDIT: GOOGLE MAPS LOCATION LINK
+          How to get the link:
+          1. Open Google Maps on your phone or computer
+          2. Search the venue name
+          3. Click "Share" → "Copy Link"
+          4. Paste it below replacing the href value
+        -->
+        <a class="location-btn"
+           href="https://maps.app.goo.gl/23Lj6ZjHMJ1c2gUo9"
+           target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          View on Google Maps
+        </a>
+
+      </div>
+    </div>
+  </div>
+  <div class="gold-line"></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+     EDIT: Couple names, date, city
+══════════════════════════════════════════ -->
+<section class="footer">
+
+  <!-- Floating bells -->
+  <div style="display:flex;justify-content:center;gap:22px;margin-bottom:22px;">
+    <svg width="24" height="34" viewBox="0 0 24 34" fill="none" style="animation:float 5s ease-in-out infinite;animation-delay:.4s">
+      <path d="M12,2 Q17,4 19,10 L21,24 Q16,27 12,28 Q8,27 3,24 L5,10 Q7,4 12,2Z" stroke="#e8b84b" stroke-width=".9" fill="none" opacity=".55"/>
+      <path d="M8,24 Q12,30 16,24" stroke="#e8b84b" stroke-width=".9" fill="none" opacity=".55"/>
+      <circle cx="12" cy="30" r="2" fill="#e8b84b" opacity=".4"/>
+      <line x1="12" y1="2" x2="12" y2="0" stroke="#e8b84b" stroke-width="1.2" opacity=".45"/>
+    </svg>
+    <svg width="24" height="34" viewBox="0 0 24 34" fill="none" style="animation:float 5s ease-in-out infinite;animation-delay:1.2s">
+      <path d="M12,2 Q17,4 19,10 L21,24 Q16,27 12,28 Q8,27 3,24 L5,10 Q7,4 12,2Z" stroke="#e8b84b" stroke-width=".9" fill="none" opacity=".55"/>
+      <path d="M8,24 Q12,30 16,24" stroke="#e8b84b" stroke-width=".9" fill="none" opacity=".55"/>
+      <circle cx="12" cy="30" r="2" fill="#e8b84b" opacity=".4"/>
+      <line x1="12" y1="2" x2="12" y2="0" stroke="#e8b84b" stroke-width="1.2" opacity=".45"/>
+    </svg>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px;">
+    <div style="height:1px;width:80px;background:linear-gradient(90deg,transparent,rgba(232,184,75,.3));"></div>
+    <span style="color:var(--gold-pale);font-size:1rem;">✦</span>
+    <div style="height:1px;width:80px;background:linear-gradient(90deg,rgba(232,184,75,.3),transparent);"></div>
+  </div>
+
+  <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.85rem;color:rgba(253,246,233,.4);letter-spacing:.18em;text-transform:uppercase;">
+    We look forward to seeing you
+  </p>
+
+  <!-- EDIT: Couple names in footer -->
+  <p class="footer-names">Sathish Kumar &amp; Manohari</p>
+
+  <!-- EDIT: Date and city in footer -->
+  <p class="footer-date">11th June 2026 · Tirunelveli</p>
+
+  <!-- EDIT: Closing wish (optional, can change or remove) -->
+  <p class="footer-wish">With love &amp; gratitude from both our families</p>
+
+</section>
+
+
+<script>
+// ══════════════════════════════════════════
+// COUNTDOWN TIMER
+// EDIT: Change the wedding date & time below
+// Format: 'Month DD, YYYY HH:MM:SS'
+// ══════════════════════════════════════════
+const WEDDING_DATE = new Date('June 11, 2026 12:00:00');
+
+function updateCountdown() {
+  const now  = new Date();
+  const diff = WEDDING_DATE - now;
+
+  if (diff <= 0) {
+    document.querySelector('.countdown-grid').style.display = 'none';
+    document.getElementById('wedding-done').style.display   = 'block';
+    return;
+  }
+
+  const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const secs  = Math.floor((diff % (1000 * 60)) / 1000);
+
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('cd-days').textContent  = pad(days);
+  document.getElementById('cd-hours').textContent = pad(hours);
+  document.getElementById('cd-mins').textContent  = pad(mins);
+  document.getElementById('cd-secs').textContent  = pad(secs);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ══════════════════════════════════════════
+// MUSIC TOGGLE
+// ══════════════════════════════════════════
+const musicBtn = document.getElementById('musicBtn');
+const bgMusic  = document.getElementById('bgMusic');
+let playing    = false;
+
+musicBtn.addEventListener('click', () => {
+  if (playing) {
+    bgMusic.pause();
+    musicBtn.classList.remove('playing');
+    musicBtn.title = 'Play music';
+  } else {
+    bgMusic.volume = 0.3;
+    bgMusic.play().catch(() => {});
+    musicBtn.classList.add('playing');
+    musicBtn.title = 'Pause music';
+  }
+  playing = !playing;
+});
+
+// ══════════════════════════════════════════
+// FALLING FLOWER PETALS
+// ══════════════════════════════════════════
+const petalContainer = document.getElementById('petals');
+const petalChars     = ['🌸', '🌺', '✿', '❀', '🌼'];
+
+function createPetal() {
+  const p      = document.createElement('span');
+  p.className  = 'petal';
+  p.textContent = petalChars[Math.floor(Math.random() * petalChars.length)];
+  p.style.left     = Math.random() * 100 + 'vw';
+  p.style.fontSize = (0.7 + Math.random() * 0.7) + 'rem';
+  p.style.opacity  = 0;
+  const dur        = 8 + Math.random() * 10;
+  const delay      = Math.random() * 6;
+  p.style.animation = `petalDrift ${dur}s ${delay}s linear infinite`;
+  petalContainer.appendChild(p);
+  // Remove after a while to keep DOM clean
+  setTimeout(() => p.remove(), (dur + delay + 2) * 1000);
+}
+// Spawn petals gradually
+for (let i = 0; i < 14; i++) {
+  setTimeout(createPetal, i * 700);
+}
+setInterval(createPetal, 2200);
+
+// ══════════════════════════════════════════
+// SCROLL REVEAL
+// ══════════════════════════════════════════
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
