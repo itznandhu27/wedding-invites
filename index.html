@@ -310,6 +310,46 @@
     .count-num{font-size:2.3rem}
     .corner{width:80px;height:80px}
   }
+
+  /* ── DESIGNER CREDIT STRIP ── */
+  .designer-strip {
+    background:#1a0a12;
+    padding:28px 24px 24px;
+    text-align:center;
+    border-top:1px solid rgba(200,151,43,.15);
+  }
+  .designer-divider {
+    display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:16px;
+  }
+  .designer-divider .line { height:1px; width:60px; background:rgba(200,151,43,.2); }
+  .designer-divider .dot  { width:4px; height:4px; background:rgba(200,151,43,.4); border-radius:50%; }
+  .designer-tagline {
+    font-size:.72rem; letter-spacing:.22em; text-transform:uppercase;
+    color:rgba(253,246,233,.28); margin-bottom:10px;
+  }
+  .designer-name {
+    font-family:'Cormorant Garamond',serif; font-style:italic;
+    font-size:1.35rem; color:var(--gold-pale); letter-spacing:.04em;
+    margin-bottom:14px;
+  }
+  .designer-name span {
+    color:var(--gold-light);
+  }
+  .designer-contacts {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px 20px;
+    margin-bottom:10px;
+  }
+  .designer-contact-item {
+    display:flex; align-items:center; gap:6px;
+    font-size:.82rem; color:rgba(253,246,233,.45);
+    text-decoration:none; transition:color .2s;
+  }
+  .designer-contact-item:hover { color:var(--gold-light); }
+  .designer-contact-item svg { opacity:.6; flex-shrink:0; }
+  .designer-note {
+    font-size:.72rem; letter-spacing:.12em;
+    color:rgba(253,246,233,.18); margin-top:14px;
+  }
 </style>
 </head>
 <body>
@@ -425,10 +465,10 @@
       </div>
 
       <!-- EDIT: WEDDING DATE (written form) -->
-      <p class="wedding-date">The 11th of june, 2026</p>
+      <p class="wedding-date">The 11th of June, 2026</p>
 
       <!-- EDIT: CITY / TOWN -->
-      <p class="wedding-city">Cheranmahdevi, Tirunelveli, Tamil Nadu</p>
+      <p class="wedding-city">Cheranmahadevi, Tirunelveli, Tamil Nadu</p>
 
     </div>
 
@@ -520,7 +560,7 @@
         <!-- EDIT: DAY and FULL DATE -->
         <div class="event-detail-row">
           <span class="icon">📅</span>
-          <span class="text"><strong>Thursday</strong>, 11th june 2026</span>
+          <span class="text"><strong>Thursday</strong>, 11th June 2026</span>
         </div>
 
         <!-- EDIT: MUHURTHAM TIME (auspicious time) -->
@@ -613,6 +653,52 @@
   <p class="footer-wish">With love &amp; gratitude from both our families</p>
 
 </section>
+
+
+<!-- ══════════════════════════════════════════
+     DESIGNER CREDIT SECTION
+     EDIT: Your name, phone, email, Instagram below
+══════════════════════════════════════════ -->
+<div class="designer-strip">
+
+  <div class="designer-divider">
+    <div class="line"></div>
+    <div class="dot"></div>
+    <div class="line"></div>
+  </div>
+
+  <p class="designer-tagline">✦ Digital Invitation Crafted by ✦</p>
+
+  <!-- EDIT: Your brand / name -->
+  <p class="designer-name"><span>Nandhu</span> · Online Wedding Invitations</p>
+
+  <div class="designer-contacts">
+
+    <!-- EDIT: Your email address -->
+    <a class="designer-contact-item" href="risewithnandhu@gmail.com">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      risewithnandhu@gmail.com
+    </a>
+
+    <!-- EDIT: Your Instagram handle -->
+    <a class="designer-contact-item" href="https://instagram.com/rise_with_nandhu" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+      @rise_with_nandhu
+    </a>
+
+  </div>
+
+  <!-- EDIT: Your tagline / short pitch -->
+  <p class="designer-note">Beautiful digital invitations for every occasion · DM to order yours</p>
+
+</div>
 
 
 <script>
